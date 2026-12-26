@@ -1,0 +1,626 @@
+{
+ "about": "BloodGit 0.1.0 against GitHub Desktop 4.0.1, 5 runs per app and repository, alternating between the apps. Written by bench/summary.py from the raw runs in bench/data/desktop.",
+ "date": "2026-12-26",
+ "computer": "Windows 11 Home, Ryzen 7 7435HS, 16 GB RAM, 2560x1440 display at 125%, Git 2.54.0; other programs open but idle",
+ "repositories": {
+  "small": "the demo repository from tools/make_demo.sh",
+  "large": "20,000 files and 50,000 commits from bench/make_large_repo.py"
+ },
+ "conditions": "Both windows 1202x828 pixels, dark, kept above other windows; same posted mouse clicks; time ends when the picture stops changing; warm disk caches; every commit and switch checked in Git; each run starts only when the pointer is still and the processor is at 30% or less.",
+ "caveats": [
+  "BloodGit is slower at opening history in the small repository, and the faster commit check gains nothing there.",
+  "One computer and synthetic repositories; other setups will differ.",
+  "Git for Windows is a separate install for BloodGit and included in GitHub Desktop.",
+  "GitHub Desktop does much more: accounts, pull requests, cloning, merging."
+ ],
+ "commit_command": {
+  "about": "bgit commit alone, one staged file, 9 runs, alternating between the builds (bench/commit.ps1). 'before' scanned the whole working tree first.",
+  "unit": "ms",
+  "large": {
+   "before": {
+    "median": 942,
+    "min": 926,
+    "max": 963
+   },
+   "after": {
+    "median": 560,
+    "min": 549,
+    "max": 582
+   }
+  },
+  "small": {
+   "before": {
+    "median": 272,
+    "min": 267,
+    "max": 280
+   },
+   "after": {
+    "median": 275,
+    "min": 271,
+    "max": 293
+   }
+  }
+ },
+ "results": {
+  "launch_to_window": {
+   "small": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 124.4,
+     "min": 118.6,
+     "max": 125.6,
+     "runs": [
+      125.6,
+      124.4,
+      119.8,
+      125.6,
+      118.6
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 758.0,
+     "min": 735.2,
+     "max": 769.4,
+     "runs": [
+      767.0,
+      735.2,
+      749.9,
+      758.0,
+      769.4
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 119.2,
+     "min": 112.3,
+     "max": 220.5,
+     "runs": [
+      220.5,
+      128.6,
+      112.8,
+      112.3,
+      119.2
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 751.1,
+     "min": 748.3,
+     "max": 763.2,
+     "runs": [
+      751.1,
+      763.2,
+      755.5,
+      749.4,
+      748.3
+     ]
+    }
+   }
+  },
+  "launch_to_files_and_diff": {
+   "small": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 234.1,
+     "min": 218.9,
+     "max": 267.8,
+     "runs": [
+      245.1,
+      234.1,
+      226.6,
+      218.9,
+      267.8
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 1527.8,
+     "min": 1496.1,
+     "max": 1535.2,
+     "runs": [
+      1516.6,
+      1535.2,
+      1496.1,
+      1527.8,
+      1533.9
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 652.3,
+     "min": 638.8,
+     "max": 735.9,
+     "runs": [
+      735.9,
+      652.3,
+      658.6,
+      638.9,
+      638.8
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 2088.8,
+     "min": 2045.6,
+     "max": 2539.8,
+     "runs": [
+      2088.8,
+      2098.6,
+      2539.8,
+      2045.6,
+      2076.4
+     ]
+    }
+   }
+  },
+  "click_file_to_diff": {
+   "small": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 77.1,
+     "min": 65.8,
+     "max": 81.4,
+     "runs": [
+      81.4,
+      77.1,
+      80.2,
+      75.0,
+      65.8
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 351.0,
+     "min": 287.9,
+     "max": 402.5,
+     "runs": [
+      402.5,
+      351.0,
+      322.4,
+      354.7,
+      287.9
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 88.3,
+     "min": 74.6,
+     "max": 98.7,
+     "runs": [
+      79.4,
+      88.3,
+      91.7,
+      74.6,
+      98.7
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 324.8,
+     "min": 298.2,
+     "max": 359.5,
+     "runs": [
+      359.5,
+      298.2,
+      324.8,
+      313.6,
+      326.9
+     ]
+    }
+   }
+  },
+  "open_history": {
+   "small": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 158.4,
+     "min": 145.9,
+     "max": 185.5,
+     "runs": [
+      158.4,
+      168.2,
+      185.5,
+      145.9,
+      157.6
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 122.1,
+     "min": 113.7,
+     "max": 144.5,
+     "runs": [
+      144.5,
+      113.7,
+      120.8,
+      122.1,
+      135.4
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 177.2,
+     "min": 162.1,
+     "max": 186.8,
+     "runs": [
+      177.2,
+      162.1,
+      182.9,
+      166.1,
+      186.8
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 226.1,
+     "min": 199.4,
+     "max": 248.8,
+     "runs": [
+      199.4,
+      226.1,
+      248.8,
+      233.9,
+      223.1
+     ]
+    }
+   }
+  },
+  "commit_all": {
+   "small": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 419.9,
+     "min": 389.1,
+     "max": 435.1,
+     "runs": [
+      419.9,
+      401.6,
+      389.1,
+      426.1,
+      435.1
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 804.8,
+     "min": 767.2,
+     "max": 810.2,
+     "runs": [
+      809.9,
+      810.2,
+      767.2,
+      804.8,
+      804.1
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 1358.9,
+     "min": 1319.2,
+     "max": 1384.1,
+     "runs": [
+      1384.1,
+      1358.9,
+      1319.2,
+      1359.0,
+      1340.8
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 1650.4,
+     "min": 1630.7,
+     "max": 1721.5,
+     "runs": [
+      1721.5,
+      1710.1,
+      1650.4,
+      1636.4,
+      1630.7
+     ]
+    }
+   }
+  },
+  "switch_branch": {
+   "small": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 381.7,
+     "min": 358.3,
+     "max": 392.7,
+     "runs": [
+      358.3,
+      386.9,
+      392.7,
+      381.7,
+      377.5
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 3008.8,
+     "min": 2964.0,
+     "max": 3041.1,
+     "runs": [
+      3041.1,
+      3008.8,
+      3034.6,
+      2997.2,
+      2964.0
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "ms",
+     "median": 1455.2,
+     "min": 1418.7,
+     "max": 1482.6,
+     "runs": [
+      1455.2,
+      1482.6,
+      1418.7,
+      1452.7,
+      1461.4
+     ]
+    },
+    "github_desktop": {
+     "unit": "ms",
+     "median": 4660.3,
+     "min": 4559.6,
+     "max": 6192.1,
+     "runs": [
+      6192.1,
+      5178.2,
+      4660.3,
+      4559.6,
+      4640.5
+     ]
+    }
+   }
+  },
+  "private_memory": {
+   "small": {
+    "bloodgit": {
+     "unit": "MB",
+     "median": 6.8,
+     "min": 6.8,
+     "max": 7.0,
+     "runs": [
+      6.8,
+      6.8,
+      7.0,
+      6.8,
+      6.9
+     ]
+    },
+    "github_desktop": {
+     "unit": "MB",
+     "median": 324.4,
+     "min": 323.3,
+     "max": 325.6,
+     "runs": [
+      325.5,
+      325.6,
+      324.0,
+      323.3,
+      324.4
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "MB",
+     "median": 6.9,
+     "min": 6.9,
+     "max": 7.1,
+     "runs": [
+      6.9,
+      7.1,
+      6.9,
+      6.9,
+      7.0
+     ]
+    },
+    "github_desktop": {
+     "unit": "MB",
+     "median": 316.0,
+     "min": 314.7,
+     "max": 320.2,
+     "runs": [
+      315.9,
+      320.2,
+      318.7,
+      316.0,
+      314.7
+     ]
+    }
+   }
+  },
+  "private_memory_after_operations": {
+   "small": {
+    "bloodgit": {
+     "unit": "MB",
+     "median": 8.8,
+     "min": 8.6,
+     "max": 8.9,
+     "runs": [
+      8.7,
+      8.6,
+      8.9,
+      8.8,
+      8.8
+     ]
+    },
+    "github_desktop": {
+     "unit": "MB",
+     "median": 362.8,
+     "min": 358.5,
+     "max": 368.3,
+     "runs": [
+      368.3,
+      359.9,
+      365.4,
+      358.5,
+      362.8
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "MB",
+     "median": 9.9,
+     "min": 9.8,
+     "max": 10.0,
+     "runs": [
+      9.8,
+      9.8,
+      10.0,
+      10.0,
+      9.9
+     ]
+    },
+    "github_desktop": {
+     "unit": "MB",
+     "median": 366.2,
+     "min": 362.1,
+     "max": 369.6,
+     "runs": [
+      368.2,
+      366.2,
+      369.6,
+      362.1,
+      362.8
+     ]
+    }
+   }
+  },
+  "working_set": {
+   "small": {
+    "bloodgit": {
+     "unit": "MB",
+     "median": 22.0,
+     "min": 21.9,
+     "max": 22.1,
+     "runs": [
+      21.9,
+      22.0,
+      22.0,
+      21.9,
+      22.1
+     ]
+    },
+    "github_desktop": {
+     "unit": "MB",
+     "median": 416.5,
+     "min": 414.7,
+     "max": 418.9,
+     "runs": [
+      418.9,
+      416.5,
+      415.9,
+      414.7,
+      417.0
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "MB",
+     "median": 22.1,
+     "min": 22.1,
+     "max": 22.2,
+     "runs": [
+      22.1,
+      22.2,
+      22.1,
+      22.1,
+      22.2
+     ]
+    },
+    "github_desktop": {
+     "unit": "MB",
+     "median": 411.6,
+     "min": 410.2,
+     "max": 414.1,
+     "runs": [
+      410.2,
+      411.3,
+      414.1,
+      411.6,
+      413.8
+     ]
+    }
+   }
+  },
+  "processes": {
+   "small": {
+    "bloodgit": {
+     "unit": "count",
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "runs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "github_desktop": {
+     "unit": "count",
+     "median": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "runs": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0
+     ]
+    }
+   },
+   "large": {
+    "bloodgit": {
+     "unit": "count",
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "runs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "github_desktop": {
+     "unit": "count",
+     "median": 4.0,
+     "min": 4.0,
+     "max": 4.0,
+     "runs": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0
+     ]
+    }
+   }
+  }
+ }
+}

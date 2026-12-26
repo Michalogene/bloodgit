@@ -1,0 +1,44 @@
+{
+ "about": "BloodGit 0.1.0 against GitHub Desktop 4.0.1, 5 runs per app and repository, alternating between the apps. Written by bench/summary.py from the raw runs in bench/data/desktop.",
+ "date": "2026-12-26",
+ "computer": "Windows 11 Home, Ryzen 7 7435HS, 16 GB RAM, 2560x1440 display at 125%, Git 2.54.0; other programs open but idle",
+ "repositories": {
+  "small": "the demo repository from tools/make_demo.sh",
+  "large": "20,000 files and 50,000 commits from bench/make_large_repo.py"
+ },
+ "conditions": "Both windows 1202x828 pixels, dark, kept above other windows; same posted mouse clicks; time ends when the picture stops changing; warm disk caches; every commit and switch checked in Git; each run starts only when the pointer is still and the processor is at 30% or less.",
+ "caveats": [
+  "BloodGit is slower at opening history in the small repository, and the faster commit check gains nothing there.",
+  "One computer and synthetic repositories; other setups will differ.",
+  "Git for Windows is a separate install for BloodGit and included in GitHub Desktop.",
+  "GitHub Desktop does much more: accounts, pull requests, cloning, merging."
+ ],
+ "commit_command": {
+  "about": "bgit commit alone, one staged file, 9 runs, alternating between the builds (bench/commit.ps1). 'before' scanned the whole working tree first.",
+  "unit": "ms",
+  "large": {
+   "before": {
+    "median": 942,
+    "min": 926,
+    "max": 963
+   },
+   "after": {
+    "median": 560,
+    "min": 549,
+    "max": 582
+   }
+  },
+  "small": {
+   "before": {
+    "median": 272,
+    "min": 267,
+    "max": 280
+   },
+   "after": {
+    "median": 275,
+    "min": 271,
+    "max": 293
+   }
+  }
+ }
+}
